@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="#6366f1" stroke-width="2"/>
+          <line x1="7" y1="8" x2="17" y2="8" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="12" x2="17" y2="12" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="7" y1="16" x2="13" y2="16" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>PanelCopier</span>
+      </div>
+    </div>
+
+    <!-- Panel sekmeleri -->
+    <div class="tab-bar">
+      <button class="tab active" data-panel="clipboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Panoyu Kopyala
+      </button>
+      <button class="tab" data-panel="content">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        İçeriği Kopyala
+      </button>
+      <button class="tab" data-panel="fullpage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="7" y1="8" x2="17" y2="8"/>
+          <line x1="7" y1="12" x2="17" y2="12"/>
+          <line x1="7" y1="16" x2="12" y2="16"/>
+        </svg>
+        Tüm Sayfa
+      </button>
+    </div>
+
+    <!-- Panel: Panoyu Kopyala -->
+    <div id="panelClipboard" class="panel active">
+      <p class="panel-desc">Sayfadaki highlight edilen alanları panoya kopyalar.</p>
+      <button id="clipboardBtn" class="action-btn clipboard-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Tümünü Yakala
+      </button>
+    </div>
+
+    <!-- Panel: İçeriği Kopyala -->
+    <div id="panelContent" class="panel">
+      <p class="panel-desc">Tüm text alanlarını yakalar ve .txt dosyası olarak indirir.</p>
+      <button id="contentBtn" class="action-btn content-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Dosya Olarak İndir
+      </button>
+    </div>
+
+    <!-- Panel: Tüm Sayfa -->
+    <div id="panelFullpage" class="panel">
+      <p class="panel-desc">Menüler, başlıklar, butonlar dahil sayfadaki tüm görünür metni yakalar.</p>
+      <button id="fullpageBtn" class="action-btn fullpage-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="7" y1="8" x2="17" y2="8"/>
+          <line x1="7" y1="12" x2="17" y2="12"/>
+          <line x1="7" y1="16" x2="12" y2="16"/>
+        </svg>
+        Tüm Metni Yakala
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Kayıtlı notlar -->
+    <div class="section-title">
+      <span>Kayıtlı Notlar</span>
+      <span id="noteCount" class="badge">0</span>
+    </div>
+
+    <div id="notesList" class="notes-list">
+      <div class="empty-state">Henüz kayıt yok</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
